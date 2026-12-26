@@ -3,7 +3,7 @@ name: React CI Workflow
 
 on:
   push:
-   pull_request:
+   pull_requests:
 
 
 jobs:
