@@ -3,8 +3,8 @@ name: React CI Workflow
 
 on:
   push:
-    branches:
-      - main
+   pull_request:
+
 
 jobs:
   first-job:
