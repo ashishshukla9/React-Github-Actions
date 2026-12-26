@@ -3,11 +3,8 @@ name: React CI Workflow
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
-    branches:
-      - main
+   pull_request:
+
 
 jobs:
   first-job:
@@ -28,17 +25,23 @@ jobs:
       - name: Build React App
         run: npm run build
 
-      - name: Create Artifacts
+      - name: create artifacts
         uses: actions/upload-artifact@v4
-        with:
-          name: react-build
-          path: dist/
-          retention-days: 7
+        with: 
+             name: react-build
+             path: dist/
+             retention-days: 7
 
-  deploy-job:
-    runs-on: ubuntu-latest
-    needs: first-job
+    deploy-job:
+          needs: first-job
+          runs-on: ubuntu-latest
+          steps: 
+             - name: checkout
+               uses: actions/checkout@v4
 
-    steps:
-      - name: Deployment Message
-        run: echo "Build completed successfully. Ready for deployment!"
+             - name: "Install vercel cli"
+               run: npm install --global vercel
+
+             - name: deployment on vercel
+               run: vercel --prod --yes --token="${{secrets.VERCEL_TOKEN}}"
+
