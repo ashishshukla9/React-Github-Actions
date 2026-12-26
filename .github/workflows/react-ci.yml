@@ -3,8 +3,11 @@ name: React CI Workflow
 
 on:
   push:
-   pull_request:
-
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   first-job:
@@ -25,13 +28,17 @@ jobs:
       - name: Build React App
         run: npm run build
 
-      - name: create artifacts
+      - name: Create Artifacts
         uses: actions/upload-artifact@v4
-        with: 
-             name: react-build
-             path: dist/
-             retention-days: 7
+        with:
+          name: react-build
+          path: dist/
+          retention-days: 7
 
-    deploy-job:
-          needs:[first-job]
+  deploy-job:
+    runs-on: ubuntu-latest
+    needs: first-job
 
+    steps:
+      - name: Deployment Message
+        run: echo "Build completed successfully. Ready for deployment!"
