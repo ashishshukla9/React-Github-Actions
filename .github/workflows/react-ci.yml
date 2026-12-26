@@ -31,3 +31,7 @@ jobs:
              name: react-build
              path: dist/
              retention-days: 7
+
+    deploy-job:
+          needs:[first-job]
+
